@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarus | Премиальная офтальмология в Минске</title>
+    
+    <!-- Google Fonts для премиальных шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="preloader-logo">CL</div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                    <span class="logo-text">Clarus<span>Clinic</span></span>
+                </a>
+            </div>
+            
+            <!-- Бургер-меню для навигации -->
+            <div class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- Навигация (скрыта за бургером) -->
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="serv.html">Услуги</a></li>
+                    <li><a href="cab.html">Личный кабинет</a></li>
+                </ul>
+            </nav>
+            
+            <!-- Кнопка в шапке для быстрого контакта -->
+            <div class="header-contact">
+                <a href="tel:+375173456789" class="phone-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+375 (17) 345-67-89</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero секция -->
+        <section class="hero">
+            <div class="hero-background">
+                <div class="overlay"></div>
+            </div>
+            <div class="container hero-content">
+                <h1 class="hero-title animate-text">Искусство видеть<br>мир <span>в деталях</span></h1>
+                <p class="hero-subtitle">Премиальный офтальмологический центр Clarus с передовыми технологиями и мировыми стандартами лечения в Минске</p>
+                <div class="hero-buttons">
+                    <a href="#callback" class="btn btn-primary">Записаться на прием</a>
+                    <a href="#why-us" class="btn btn-outline">Узнать больше</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция "Почему мы" -->
+        <section class="why-us" id="why-us">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Преимущества</span>
+                    <h2 class="section-title">Почему выбирают Clarus</h2>
+                    <p class="section-description">Мы сочетаем безупречный сервис, передовые технологии и многолетний опыт ведущих специалистов</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3>Экспертность</h3>
+                        <p>Врачи высшей категории, профессора и кандидаты медицинских наук с опытом работы от 15 лет</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3>Технологии</h3>
+                        <p>Оборудование экспертного класса от мировых лидеров: Zeiss, Alcon, Bausch + Lomb</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-regular fa-gem"></i>
+                        </div>
+                        <h3>Премиум сервис</h3>
+                        <p>Индивидуальный подход, комфортная атмосфера и полное сопровождение на всех этапах</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+                        <h3>Гарантия</h3>
+                        <p>Даем письменную гарантию на все виды операций и строго соблюдаем международные протоколы лечения</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция с картой (как добраться) -->
+        <section class="map-section">
+            <div class="container">
+                <div class="section-header light">
+                    <span class="section-subtitle map-subtitle">Как нас найти</span>
+                    <h2 class="section-title map-title">Мы рядом с вами</h2>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <!-- Яндекс.Карты для Минска с маркером -->
+                <iframe 
+                    src="https://yandex.by/map-widget/v1/?um=constructor%3A1234567890abcdef&mode=search&text=%D0%9C%D0%B8%D0%BD%D1%81%D0%BA%2C%20%D0%BF%D1%80.%20%D0%9D%D0%B5%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8%2C%2015&ll=27.553645%2C53.902958&z=17&pt=27.553645%2C53.902958%2Cpm2rdl" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                
+                <!-- Карточка с адресом поверх карты -->
+                <div class="address-card">
+                    <div class="address-card-content">
+                        <h3>Наш центр</h3>
+                        <p><i class="fa-regular fa-building"></i> Минск, пр. Независимости, 15</p>
+                        <p><i class="fa-regular fa-clock"></i> Ежедневно: 9:00 - 21:00</p>
+                        <p><i class="fa-regular fa-envelope"></i> info@clarus.by</p>
+                        <p><i class="fa-regular fa-phone"></i> +375 (17) 345-67-89</p>
+                        <a href="https://maps.google.com/?q=Минск+пр+Независимости+15" target="_blank" class="btn-map">Построить маршрут</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ секция -->
+        <section class="faq">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Часто задаваемые вопросы</span>
+                    <h2 class="section-title">Ответы на вопросы</h2>
+                </div>
+                
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Как подготовиться к первой консультации?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Рекомендуем прийти за 10-15 минут до приема, иметь при себе паспорт и полис. Если у вас есть результаты предыдущих обследований, возьмите их с собой. За 2-3 дня до приема не носите контактные линзы.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Сколько длится восстановление после операции?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Период восстановления индивидуален. При лазерной коррекции зрения большинство пациентов возвращаются к обычной жизни через 1-2 дня. Полное заживление занимает около месяца.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Принимаете ли вы по страховому полису?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Мы работаем с ведущими страховыми компаниями по программам ДМС. Уточните наличие нашей клиники в вашей страховой программе у менеджера.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Есть ли противопоказания для лазерной коррекции?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Существуют определенные противопоказания: аутоиммунные заболевания, глаукома, катаракта, беременность и период лактации. Точный список определит врач на консультации после полной диагностики.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция обратной связи / анкета -->
+        <section class="callback" id="callback">
+            <div class="container">
+                <div class="callback-wrapper centered">
+                    <div class="callback-content centered-form">
+                        <span class="section-subtitle">Запись на прием</span>
+                        <h2 class="callback-title">Позаботьтесь о своем зрении сегодня</h2>
+                        <p class="callback-description">Оставьте свои контакты, и наш администратор свяжется с вами в ближайшее время для подбора удобного времени визита</p>
+                        
+                        <form class="callback-form" id="callbackForm">
+                            <div class="form-row">
+                                <input type="text" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="tel" id="phoneInput" placeholder="+375 (__) ___-__-__" required>
+                            </div>
+                            <div class="form-row">
+                                <select required>
+                                    <option value="" disabled selected>Выберите услугу</option>
+                                    <option value="consultation">Консультация офтальмолога</option>
+                                    <option value="diagnostics">Диагностика зрения</option>
+                                    <option value="correction">Лазерная коррекция</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="form-row checkbox">
+                                <label>
+                                    <input type="checkbox" required>
+                                    <span>Я согласен на обработку персональных данных</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-submit">Заказать обратный звонок</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top centered">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                        <span class="logo-text">Clarus<span>Clinic</span></span>
+                    </div>
+                    <p class="footer-description">Забота о вашем зрении — наша главная миссия. Мы помогаем видеть мир ярче с 2010 года.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="cabinet.html">Личный кабинет</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-regular fa-building"></i> Минск, пр.Независ-ти, 15</li>
+                        <li><i class="fa-regular fa-phone"></i> +375 (17) 345-67-89</li>
+                        <li><i class="fa-regular fa-envelope"></i> info@clarus.by</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                    
+                    <div class="working-hours">
+                        <h4>Часы работы</h4>
+                        <p>Пн-Вс: 9:00 - 21:00</p>
+                        <p>Без выходных</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom centered">
+                <p>&copy; 2026 Clarus Clinic. Все права защищены.</p>
+                <p><a href="#">Политика конфиденциальности</a> | <a href="#">Пользовательское соглашение</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем внешний JavaScript файл -->
+    <script src="main.js"></script>
+</body>
+</html>

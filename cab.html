@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Clarus - Премиальная офтальмология в Минске</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styleCab.css">
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="preloader-logo">CL</div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                    <span class="logo-text">Clarus<span>Clinic</span></span>
+                </a>
+            </div>
+            
+            <div class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="serv.html">Услуги</a></li>
+                    <li><a href="cab.html" class="active">Личный кабинет</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-contact">
+                <a href="tel:+375173456789" class="phone-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+375 (17) 345-67-89</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero секция -->
+        <section class="cabinet-hero">
+            <div class="cabinet-hero-background">
+                <div class="overlay"></div>
+            </div>
+            <div class="container cabinet-hero-content">
+                <div class="user-greeting">
+                    <div class="user-avatar" id="userAvatar">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <h1 class="cabinet-title">Добро пожаловать, <span id="userName">Анна</span>!</h1>
+                        <p class="cabinet-subtitle">Ваш персональный кабинет здоровья зрения</p>
+                    </div>
+                </div>
+                
+                <!-- Переключатель режимов -->
+                <div class="mode-switch">
+                    <button class="mode-btn active" data-mode="adult">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Взрослый режим</span>
+                    </button>
+                    <button class="mode-btn" data-mode="child">
+                        <i class="fa-solid fa-child"></i>
+                        <span>Детский режим</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Взрослый режим -->
+        <div class="cabinet-mode adult-mode active" id="adultMode">
+            <div class="container">
+                <!-- Статистика -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Последний визит</h3>
+                            <p>15 марта 2025</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Следующий визит</h3>
+                            <p>15 июня 2026</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-eye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Острота зрения</h3>
+                            <p>OD: 1.0 | OS: 0.9</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fa-regular fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Всего визитов</h3>
+                            <p>3</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- График прогресса -->
+                <div class="progress-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Динамика остроты зрения</h2>
+                        <p class="section-description">Изменение остроты зрения за последние 6 месяцев</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="visionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Последние обследования -->
+                <div class="examinations-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Последние обследования</h2>
+                        <p class="section-description">История ваших визитов и результаты диагностики</p>
+                    </div>
+                    <div class="examinations-table">
+                        <div class="table-header">
+                            <div>Дата</div>
+                            <div>Тип обследования</div>
+                            <div>Результаты</div>
+                            <div>Врач</div>
+                            <div>Заключение</div>
+                        </div>
+                        <div class="table-body" id="examinationsList">
+                            <!-- Данные загружаются через JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Полезная информация -->
+                <div class="tips-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Полезные рекомендации</h2>
+                        <p class="section-description">Советы для поддержания здоровья глаз</p>
+                    </div>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <h3>Правило 20-20-20</h3>
+                            <p>Каждые 20 минут работы за компьютером делайте перерыв на 20 секунд, смотря на объект на расстоянии 6 метров (20 футов).</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fa-regular fa-sun"></i>
+                            </div>
+                            <h3>Защита от UV</h3>
+                            <p>Носите солнцезащитные очки даже в облачную погоду. UV-излучение может повреждать сетчатку и хрусталик.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fa-regular fa-apple-alt"></i>
+                            </div>
+                            <h3>Правильное питание</h3>
+                            <p>Включите в рацион продукты, богатые витаминами A, C, E, лютеином и омега-3: морковь, шпинат, черника, рыба.</p>
+                        </div>
+                        <div class="tip-card">
+                            <div class="tip-icon">
+                                <i class="fa-regular fa-eye"></i>
+                            </div>
+                            <h3>Гимнастика для глаз</h3>
+                            <p>Регулярно выполняйте упражнения: вращение глазами, фокусировка на ближних и дальних объектах, частое моргание.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Во взрослой версии, после секции tips-section -->
+<div class="reminder-section">
+    <div class="section-header">
+        <h2 class="section-title">Напоминания об отдыхе</h2>
+        <p class="section-description">Настройте регулярные напоминания для защиты зрения</p>
+    </div>
+    <div class="reminder-card">
+        <div class="reminder-icon">
+            <i class="fa-regular fa-bell"></i>
+        </div>
+        <div class="reminder-controls">
+            <div class="reminder-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="reminderToggle">
+                    <span class="slider round"></span>
+                </label>
+                <span>Включить напоминания</span>
+            </div>
+            
+            <div class="reminder-settings" id="reminderSettings" style="display: none;">
+                <div class="setting-group">
+                    <label>Интервал напоминаний:</label>
+                    <select id="reminderInterval">
+                        <option value="20">Каждые 20 минут</option>
+                        <option value="30">Каждые 30 минут</option>
+                        <option value="45">Каждые 45 минут</option>
+                        <option value="60">Каждый час</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label>Длительность перерыва:</label>
+                    <select id="breakDuration">
+                        <option value="20">20 секунд</option>
+                        <option value="30">30 секунд</option>
+                        <option value="45">45 секунд</option>
+                        <option value="60">1 минута</option>
+                    </select>
+                </div>
+                
+                <button class="btn-test-reminder" id="testReminderBtn">
+                    <i class="fa-regular fa-bell"></i>
+                    Тест уведомления
+                </button>
+            </div>
+            
+            <div class="reminder-status" id="reminderStatus">
+                <i class="fa-regular fa-clock"></i>
+                <span>Напоминания выключены</span>
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+
+        <!-- Детский режим -->
+        <div class="cabinet-mode child-mode" id="childMode">
+            <div class="container">
+                <!-- Приветствие с анимацией -->
+                <div class="child-welcome">
+                    <div class="child-welcome-content">
+                        <i class="fa-solid fa-star"></i>
+                        <h2>Привет, <span id="childName">София</span>!</h2>
+                        <p>Давай проверим, как твои глазки видят мир!</p>
+                    </div>
+                    <div class="child-mascot">
+                        <i class="fa-regular fa-eye"></i>
+                    </div>
+                </div>
+
+                <!-- Детская статистика в игровом стиле -->
+                <div class="child-stats">
+                    <div class="child-stat-card">
+                        <div class="stat-emoji">📅</div>
+                        <div class="stat-text">
+                            <h3>Последний визит</h3>
+                            <p>15 марта 2026</p>
+                        </div>
+                    </div>
+                    <div class="child-stat-card">
+                        <div class="stat-emoji">⭐</div>
+                        <div class="stat-text">
+                            <h3>Достижения</h3>
+                            <p>5 наклеек</p>
+                        </div>
+                    </div>
+                    <div class="child-stat-card">
+                        <div class="stat-emoji">👁️</div>
+                        <div class="stat-text">
+                            <h3>Острота зрения</h3>
+                            <p>OD: 1.0 | OS: 0.9</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Детский график прогресса -->
+                <div class="child-progress">
+                    <div class="child-section-header">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <h2>Как растет твое зрение</h2>
+                    </div>
+                    <div class="child-chart-container">
+                        <canvas id="childVisionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Игровые обследования -->
+                <div class="child-examinations">
+                    <div class="child-section-header">
+                        <i class="fa-solid fa-trophy"></i>
+                        <h2>Мои достижения</h2>
+                    </div>
+                    <div class="child-achievements" id="childAchievements">
+                        <!-- Данные загружаются через JS -->
+                    </div>
+                </div>
+
+                <!-- Полезные советы для детей -->
+                <div class="child-tips">
+                    <div class="child-section-header">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <h2>Полезные советы для тебя</h2>
+                    </div>
+                    <div class="child-tips-grid">
+                        <div class="child-tip-card">
+                            <div class="tip-emoji">🎮</div>
+                            <h3>Игры с пользой</h3>
+                            <p>Делай перерыв каждые 20 минут игры - посмотри в окно на 20 секунд!</p>
+                        </div>
+                        <div class="child-tip-card">
+                            <div class="tip-emoji">🥕</div>
+                            <h3>Вкусная морковка</h3>
+                            <p>Морковь и черника помогают глазкам быть здоровыми и зоркими!</p>
+                        </div>
+                        <div class="child-tip-card">
+                            <div class="tip-emoji">🤸</div>
+                            <h3>Веселая зарядка</h3>
+                            <p>Крути глазками вверх-вниз, влево-вправо - это весело и полезно!</p>
+                        </div>
+                        <div class="child-tip-card">
+                            <div class="tip-emoji">😎</div>
+                            <h3>Защита от солнца</h3>
+                            <p>Носи яркие солнцезащитные очки, чтобы глазки отдыхали на солнышке!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- В детской версии, после секции child-tips и перед coloring-section -->
+<div class="child-reminder-section">
+    <div class="child-section-header">
+        <i class="fa-regular fa-bell"></i>
+        <h2>Волшебное напоминание для глазок</h2>
+    </div>
+    <div class="child-reminder-card">
+        <div class="child-reminder-mascot">
+            <i class="fa-regular fa-eye"></i>
+            <i class="fa-regular fa-clock"></i>
+        </div>
+        <div class="child-reminder-content">
+            <p>Напоминай Глазику, когда нужно сделать перерыв!</p>
+            
+            <div class="child-reminder-toggle">
+                <label class="child-switch">
+                    <input type="checkbox" id="childReminderToggle">
+                    <span class="child-slider"></span>
+                </label>
+                <span>Включить волшебные напоминания ✨</span>
+            </div>
+            
+            <div class="child-reminder-settings" id="childReminderSettings" style="display: none;">
+                <div class="child-setting">
+                    <label>⏰ Напоминать каждые:</label>
+                    <select id="childReminderInterval">
+                        <option value="15">15 минут (для маленьких)</option>
+                        <option value="20">20 минут</option>
+                        <option value="30">30 минут</option>
+                    </select>
+                </div>
+                
+                <div class="child-setting">
+                    <label>🎮 Время для отдыха:</label>
+                    <select id="childBreakDuration">
+                        <option value="20">20 секунд</option>
+                        <option value="30">30 секунд</option>
+                        <option value="45">45 секунд</option>
+                    </select>
+                </div>
+                
+                <button class="child-test-btn" id="childTestReminderBtn">
+                    <i class="fa-regular fa-star"></i>
+                    Проверить волшебство
+                </button>
+            </div>
+            
+          
+        </div>
+    </div>
+</div>
+
+                <!-- Раскраска для мотивации -->
+                <div class="coloring-section">
+                    <div class="coloring-content">
+                        <h3>🎨 Раскрась своего помощника!</h3>
+                        <p>Скачай раскраску и раскрась нашего друга - Глазика</p>
+                        <button class="btn-download" onclick="downloadColoring()">
+                            <i class="fa-solid fa-download"></i>
+                            Скачать раскраску
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция обратной связи -->
+        <section class="callback" id="callback">
+            <div class="container">
+                <div class="callback-wrapper centered">
+                    <div class="callback-content centered-form">
+                        <span class="section-subtitle">Нужна помощь?</span>
+                        <h2 class="callback-title">Остались вопросы?</h2>
+                        <p class="callback-description">Наш специалист свяжется с вами и ответит на все вопросы</p>
+                        
+                        <form class="callback-form" id="callbackForm">
+                            <div class="form-row">
+                                <input type="text" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="tel" id="phoneInput" placeholder="+375 (__) ___-__-__" required>
+                            </div>
+                            <div class="form-row">
+                                <textarea rows="3" placeholder="Ваш вопрос"></textarea>
+                            </div>
+                            <div class="form-row checkbox">
+                                <label>
+                                    <input type="checkbox" required>
+                                    <span>Я согласен на обработку персональных данных</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-submit">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top centered">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                        <span class="logo-text">Clarus<span>Clinic</span></span>
+                    </div>
+                    <p class="footer-description">Забота о вашем зрении — наша главная миссия. Мы помогаем видеть мир ярче с 2010 года.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="cabinet.html">Личный кабинет</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-regular fa-building"></i> Минск, пр.Независ-ти, 15</li>
+                        <li><i class="fa-regular fa-phone"></i> +375 (17) 345-67-89</li>
+                        <li><i class="fa-regular fa-envelope"></i> info@clarus.by</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                    
+                    <div class="working-hours">
+                        <h4>Часы работы</h4>
+                        <p>Пн-Вс: 9:00 - 21:00</p>
+                        <p>Без выходных</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom centered">
+                <p>&copy; 2026 Clarus Clinic. Все права защищены.</p>
+                <p><a href="#">Политика конфиденциальности</a> | <a href="#">Пользовательское соглашение</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="cab.js"></script>
+</body>
+</html>

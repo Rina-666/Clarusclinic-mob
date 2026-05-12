@@ -1,0 +1,20 @@
+# robots.txt для сайта Clarus Clinic
+# Размещён на GitHub Pages: https://rina-666.github.io/Clarusclinic/
+# Дата создания: 12.05.2026
+
+User-agent: *
+# Закрываем от индексации технические страницы и личный кабинет
+Disallow: /Clarusclinic/cab.html
+Disallow: /Clarusclinic/*.json
+Disallow: /Clarusclinic/*.xml
+Disallow: /Clarusclinic/cgi-bin/
+Disallow: /Clarusclinic/tmp/
+
+# Задержка между запросами (в секундах)
+Crawl-delay: 5
+
+# Указываем основное зеркало сайта
+Host: rina-666.github.io
+
+# Путь к карте сайта (если будете создавать sitemap.xml в корне репозитория)
+Sitemap: https://rina-666.github.io/Clarusclinic/sitemap.xml

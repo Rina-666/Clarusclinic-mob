@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Clarus - Премиальная офтальмология в Минске</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styleSe.css">
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="preloader-logo">CL</div>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                    <span class="logo-text">Clarus<span>Clinic</span></span>
+                </a>
+            </div>
+            
+            <div class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <nav class="nav" id="nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="serv.html" class="active">Услуги</a></li>
+                    <li><a href="cab.html">Личный кабинет</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-contact">
+                <a href="tel:+375173456789" class="phone-link">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+375 (17) 345-67-89</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero секция страницы услуг -->
+        <section class="services-hero">
+            <div class="services-hero-background">
+                <div class="overlay"></div>
+            </div>
+            <div class="container services-hero-content">
+                <h1 class="services-hero-title">Наши услуги</h1>
+                <p class="services-hero-subtitle">Полный спектр офтальмологических услуг премиум-класса для всей семьи</p>
+            </div>
+        </section>
+
+        <!-- Фильтр категорий -->
+        <div class="services-filter">
+            <div class="container">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Все услуги</button>
+                    <button class="filter-btn" data-filter="diagnostics">Диагностика</button>
+                    <button class="filter-btn" data-filter="treatment">Лечение</button>
+                    <button class="filter-btn" data-filter="surgery">Хирургия</button>
+                    <button class="filter-btn" data-filter="children">Детская офтальмология</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Основные услуги -->
+        <section class="services-main">
+            <div class="container">
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Диагностика -->
+                    <div class="service-card" data-category="diagnostics">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-microscope"></i>
+                        </div>
+                        <h3>Комплексная диагностика зрения</h3>
+                        <p>Полное обследование на оборудовании экспертного класса. Включает авторефрактометрию, тонометрию, биомикроскопию, офтальмоскопию.</p>
+                        <div class="service-price">от 120 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="service-card" data-category="diagnostics">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3>Оптическая когерентная томография (ОКТ)</h3>
+                        <p>Высокоточная диагностика сетчатки и зрительного нерва. Позволяет выявить заболевания на ранних стадиях.</p>
+                        <div class="service-price">от 180 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <!-- Лечение -->
+                    <div class="service-card" data-category="treatment">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-laptop-medical"></i>
+                        </div>
+                        <h3>Консервативное лечение заболеваний глаз</h3>
+                        <p>Лечение конъюнктивитов, блефаритов, кератитов, увеитов, синдрома сухого глаза. Индивидуальный подбор терапии.</p>
+                        <div class="service-price">от 80 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="service-card" data-category="treatment">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h3>Лечение глаукомы</h3>
+                        <p>Медикаментозная терапия, лазерное лечение. Постоянный мониторинг внутриглазного давления.</p>
+                        <div class="service-price">от 150 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <!-- Хирургия -->
+                    <div class="service-card" data-category="surgery">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3>Лазерная коррекция зрения</h3>
+                        <p>Методики Femto LASIK, ReLEx SMILE. Безопасное и безболезненное восстановление зрения за несколько минут.</p>
+                        <div class="service-price">от 1800 BYN за глаз</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="service-card" data-category="surgery">
+                        <div class="service-icon">
+                            <i class="fa-solid fa-crutch"></i>
+                        </div>
+                        <h3>Хирургия катаракты</h3>
+                        <p>Факоэмульсификация с имплантацией интраокулярных линз премиум-класса. Быстрая реабилитация.</p>
+                        <div class="service-price">от 2500 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Детская офтальмология - отдельный блок -->
+        <section class="children-ophthalmology">
+            <div class="container">
+                <div class="children-header">
+                    <span class="section-subtitle">Для самых маленьких</span>
+                    <h2 class="section-title">Детская офтальмология</h2>
+                    <p class="section-description">Забота о зрении вашего ребенка — наша главная задача. Деликатный подход и специальные методики для детей всех возрастов.</p>
+                </div>
+
+                <div class="children-services-grid">
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-solid fa-baby"></i>
+                        </div>
+                        <h3>Скрининг новорожденных</h3>
+                        <p>Раннее выявление врожденных патологий: катаракта, глаукома, ретинопатия недоношенных.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Безопасное оборудование</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Деликатный подход</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Заключение сразу после осмотра</li>
+                        </ul>
+                        <div class="service-price">от 80 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-solid fa-glasses"></i>
+                        </div>
+                        <h3>Подбор очков для детей</h3>
+                        <p>Коррекция близорукости, дальнозоркости, астигматизма. Широкий выбор безопасных оправ.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Индивидуальный подбор</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Гипоаллергенные материалы</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Бесплатная регулировка</li>
+                        </ul>
+                        <div class="service-price">от 150 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3>Лечение амблиопии ("ленивый глаз")</h3>
+                        <p>Аппаратное лечение, окклюзионная терапия. Восстановление остроты зрения у детей.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Игровая форма занятий</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Современное оборудование</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Контроль динамики</li>
+                        </ul>
+                        <div class="service-price">от 120 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3>Профилактика близорукости</h3>
+                        <p>Программы контроля миопии. Ортокератологические линзы, специальные очки, аппаратное лечение.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Индивидуальный план</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Ночные линзы Ortho-K</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Регулярное наблюдение</li>
+                        </ul>
+                        <div class="service-price">от 200 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <h3>Диагностика косоглазия</h3>
+                        <p>Полное обследование глазодвигательного аппарата. Консервативное и хирургическое лечение.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Компьютерная диагностика</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Ортоптические упражнения</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Хирургическая коррекция</li>
+                        </ul>
+                        <div class="service-price">от 150 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+
+                    <div class="children-card">
+                        <div class="children-icon">
+                            <i class="fa-solid fa-hospital-user"></i>
+                        </div>
+                        <h3>Прием детского офтальмолога</h3>
+                        <p>Комплексный осмотр врача высшей категории с опытом работы более 15 лет.</p>
+                        <ul class="children-features">
+                            <li><i class="fa-regular fa-circle-check"></i> Профессор, к.м.н.</li>
+                            <li><i class="fa-regular fa-circle-check"></i> До 30 минут на прием</li>
+                            <li><i class="fa-regular fa-circle-check"></i> Детальный отчет</li>
+                        </ul>
+                        <div class="service-price">от 100 BYN</div>
+                        <a href="#callback" class="service-btn">Записаться</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Секция обратной связи -->
+        <section class="callback" id="callback">
+            <div class="container">
+                <div class="callback-wrapper centered">
+                    <div class="callback-content centered-form">
+                        <span class="section-subtitle">Запись на прием</span>
+                        <h2 class="callback-title">Позаботьтесь о зрении</h2>
+                        <p class="callback-description">Оставьте свои контакты, и наш администратор свяжется с вами в ближайшее время для подбора удобного времени визита</p>
+                        
+                        <form class="callback-form" id="callbackForm">
+                            <div class="form-row">
+                                <input type="text" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="tel" id="phoneInput" placeholder="+375 (__) ___-__-__" required>
+                            </div>
+                            <div class="form-row">
+                                <select required>
+                                    <option value="" disabled selected>Выберите услугу</option>
+                                    <option value="consultation">Консультация офтальмолога</option>
+                                    <option value="children">Детская консультация</option>
+                                    <option value="diagnostics">Диагностика зрения</option>
+                                    <option value="correction">Лазерная коррекция</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="form-row checkbox">
+                                <label>
+                                    <input type="checkbox" required>
+                                    <span>Я согласен на обработку персональных данных</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-submit">Заказать обратный звонок</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top centered">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-icon"><i class="fa-regular fa-eye"></i></span>
+                        <span class="logo-text">Clarus<span>Clinic</span></span>
+                    </div>
+                    <p class="footer-description">Забота о вашем зрении — наша главная миссия. Мы помогаем видеть мир ярче с 2010 года.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="services.html">Услуги</a></li>
+                        <li><a href="cabinet.html">Личный кабинет</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-regular fa-building"></i> Минск, пр.Независ-ти, 15</li>
+                        <li><i class="fa-regular fa-phone"></i> +375 (17) 345-67-89</li>
+                        <li><i class="fa-regular fa-envelope"></i> info@clarus.by</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                    
+                    <div class="working-hours">
+                        <h4>Часы работы</h4>
+                        <p>Пн-Вс: 9:00 - 21:00</p>
+                        <p>Без выходных</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom centered">
+                <p>&copy; 2026 Clarus Clinic. Все права защищены.</p>
+                <p><a href="#">Политика конфиденциальности</a> | <a href="#">Пользовательское соглашение</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script src="serv.js"></script>
+</body>
+</html>
